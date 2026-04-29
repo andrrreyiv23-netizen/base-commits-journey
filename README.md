@@ -12,6 +12,8 @@
 |----------------------|-----------------------------------------------------------|
 | [`docs/`](docs/)     | Гайды по Git, GitHub, рабочим процессам                   |
 | [`scripts/`](scripts/) | Утилиты (Python stdlib): валидация, проверки, статистика |
+| [`tests/`](tests/)   | Юнит-тесты к `scripts/` (`unittest`)                      |
+| [`tools/`](tools/)   | CLI: `coach.py` — прогресс/темп/что коммитить дальше      |
 | [`.github/`](.github/) | CI workflows, шаблоны issue/PR, CODEOWNERS              |
 | `ROADMAP.md`         | Этапы и задачи (план до 100 коммитов)                     |
 | `PROGRESS.md`        | Mini-issue трекер (одна задача — одна строка)             |
