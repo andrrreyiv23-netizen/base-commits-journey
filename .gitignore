@@ -1,0 +1,40 @@
+# OS / editors
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.coverage
+
+# Node (если появятся фронт-инструменты)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Логи и временные файлы
+*.log
+*.tmp
+*.temp
+.cache/
+
+# Локальные секреты
+.env
+.env.local
+*.local
