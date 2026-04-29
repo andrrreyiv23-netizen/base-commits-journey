@@ -21,3 +21,36 @@ jobs:
 
             - name: Check links in Markdown
               run: python scripts/check_links.py
+
+            - name: Check Markdown hygiene
+              run: python scripts/check_markdown_hygiene.py
+
+            - name: Validate required repo files
+              run: python scripts/validate_repo.py
+
+            - name: Validate PROGRESS IDs
+              run: python scripts/validate_progress_ids.py
+
+            - name: Check Markdown headings hierarchy
+              run: python scripts/check_headings.py
+
+            - name: Check line endings (LF only)
+              run: python scripts/check_line_endings.py
+
+            - name: Check large files (<1 MiB)
+              run: python scripts/check_large_files.py
+
+            - name: Validate docs index
+              run: python scripts/validate_docs_index.py
+
+            - name: Roadmap stats (informational)
+              run: python scripts/roadmap_stats.py
+
+            - name: Run unit tests
+              run: python -m unittest discover -s tests -v
+
+            - name: Smoke test tools/coach
+              run: |
+                python tools/coach.py progress
+                python tools/coach.py today
+                python tools/coach.py next

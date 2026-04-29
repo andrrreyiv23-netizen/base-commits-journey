@@ -1,5 +1,7 @@
 # Base Commits Journey
 
+[![CI](https://github.com/andrrreyiv23-netizen/base-commits-journey/actions/workflows/ci.yml/badge.svg)](https://github.com/andrrreyiv23-netizen/base-commits-journey/actions/workflows/ci.yml)
+
 Личный путь к 100 публичным коммитам на default-ветке для верификации в [Base Guild](https://guild.xyz/base).
 
 Принцип простой: каждый коммит — это маленький, осмысленный шаг (документация, скрипт, чек-лист, шаблон, CI). Без накрутки, без пустых коммитов, без backdate.
@@ -10,6 +12,8 @@
 |----------------------|-----------------------------------------------------------|
 | [`docs/`](docs/)     | Гайды по Git, GitHub, рабочим процессам                   |
 | [`scripts/`](scripts/) | Утилиты (Python stdlib): валидация, проверки, статистика |
+| [`tests/`](tests/)   | Юнит-тесты к `scripts/` (`unittest`)                      |
+| [`tools/`](tools/)   | CLI: `coach.py` — прогресс/темп/что коммитить дальше      |
 | [`.github/`](.github/) | CI workflows, шаблоны issue/PR, CODEOWNERS              |
 | `ROADMAP.md`         | Этапы и задачи (план до 100 коммитов)                     |
 | `PROGRESS.md`        | Mini-issue трекер (одна задача — одна строка)             |

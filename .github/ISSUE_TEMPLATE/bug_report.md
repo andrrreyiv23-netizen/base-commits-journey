@@ -17,7 +17,7 @@ labels: bug
 
 ## Окружение
 
-- ОС: 
+- ОС:
 - Python:
 - Git:
 
