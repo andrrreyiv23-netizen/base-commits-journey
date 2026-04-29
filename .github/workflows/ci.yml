@@ -24,3 +24,6 @@ jobs:
 
             - name: Check Markdown hygiene
               run: python scripts/check_markdown_hygiene.py
+
+            - name: Validate required repo files
+              run: python scripts/validate_repo.py
