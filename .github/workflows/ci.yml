@@ -42,3 +42,6 @@ jobs:
 
             - name: Validate docs index
               run: python scripts/validate_docs_index.py
+
+            - name: Roadmap stats (informational)
+              run: python scripts/roadmap_stats.py
