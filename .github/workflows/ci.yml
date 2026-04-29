@@ -39,3 +39,6 @@ jobs:
 
             - name: Check large files (<1 MiB)
               run: python scripts/check_large_files.py
+
+            - name: Validate docs index
+              run: python scripts/validate_docs_index.py
