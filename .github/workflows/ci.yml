@@ -30,3 +30,6 @@ jobs:
 
             - name: Validate PROGRESS IDs
               run: python scripts/validate_progress_ids.py
+
+            - name: Check Markdown headings hierarchy
+              run: python scripts/check_headings.py
