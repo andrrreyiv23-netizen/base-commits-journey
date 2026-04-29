@@ -33,3 +33,6 @@ jobs:
 
             - name: Check Markdown headings hierarchy
               run: python scripts/check_headings.py
+
+            - name: Check line endings (LF only)
+              run: python scripts/check_line_endings.py
