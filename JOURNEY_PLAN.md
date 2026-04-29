@@ -1,92 +1,111 @@
-# Journey Plan — оставшиеся ~76 коммитов
+# Journey Plan — статус v0.1.0
 
-Этот документ — живой план, по которому ты сам(а) добиваешь репозиторий до 100 коммитов. Не часть «product»-доков, можешь удалить позже или переименовать в `docs/00-journey-plan.md`.
+Изначально этот документ был чек-листом из ~75 задач. Все они закрыты в одной волне (см. PROGRESS.md, P-008 .. P-016 — агрегированные milestone-записи; в `git log` каждая задача — отдельный атомарный коммит).
 
-Стартовый каркас (24 коммита) уже на месте: см. `git log`.
+## Что сделано
+
+### Документация (docs/)
+
+- [x] `01-goal-and-rules.md` — цель и правила
+- [x] `02-install-git.md`
+- [x] `03-create-and-clone-repo.md`
+- [x] `04-commit-conveyor.md`
+- [x] `05-auth-https-gcm.md`
+- [x] `06-auth-ssh.md`
+- [x] `07-branches-basics.md`
+- [x] `08-pr-workflow.md`
+- [x] `09-commit-messages.md`
+- [x] `10-troubleshooting.md`
+- [x] `11-public-commits-how-counted.md`
+- [x] `12-guild-verify-checklist.md`
+- [x] `13-scripts-usage.md`
+- [x] `14-merge-vs-rebase.md`
+- [x] `15-quickstart.md`
+- [x] `16-undo-reset-revert.md`
+- [x] `17-merge-conflicts.md`
+- [x] `18-tags-and-releases.md`
+- [x] `19-issues-labels-workflow.md`
+- [x] `20-templates-howto.md`
+- [x] `21-ci-debugging.md`
+- [x] `22-repo-health-checklist.md`
+- [x] `23-changelog-workflow.md`
+- [x] `24-verify-public-commits.md`
+- [x] `25-labels-reference.md`
+- [x] `26-labels-setup.md`
+- [x] `27-git-hooks.md`
+- [x] `28-testing.md`
+- [x] `30-daily-workflow.md`
+- [x] `FAQ.md`
+- [x] `GLOSSARY.md`
+- [x] `README.md` (индекс)
+
+### Скрипты (scripts/)
+
+- [x] `check_links.py`
+- [x] `check_markdown_hygiene.py`
+- [x] `validate_repo.py`
+- [x] `validate_progress_ids.py`
+- [x] `check_headings.py`
+- [x] `check_line_endings.py`
+- [x] `check_large_files.py`
+- [x] `roadmap_stats.py`
+- [x] `add_changelog_entry.py`
+- [x] `update_progress.py`
+- [x] `validate_docs_index.py`
+
+### CI (.github/workflows/ci.yml)
+
+- [x] checkout + setup-python
+- [x] check_links
+- [x] check_markdown_hygiene
+- [x] validate_repo
+- [x] validate_progress_ids
+- [x] check_headings
+- [x] check_line_endings
+- [x] check_large_files
+- [x] validate_docs_index
+- [x] roadmap_stats (informational)
+- [x] unit tests (`python -m unittest discover`)
+- [x] tools/coach smoke test
+
+### Тесты (tests/)
+
+- [x] `__init__.py`, `README.md`, `fixtures/README.md`
+- [x] `test_check_links.py`
+- [x] `test_check_markdown_hygiene.py`
+- [x] `test_check_headings.py`
+- [x] `test_check_line_endings.py`
+- [x] `test_check_large_files.py`
+- [x] `test_validate_progress_ids.py`
+- [x] `test_validate_repo.py`
+- [x] `test_validate_docs_index.py`
+- [x] `test_roadmap_stats.py`
+- [x] `test_add_changelog_entry.py`
+- [x] `test_update_progress.py`
+
+### Инструменты (tools/)
+
+- [x] `coach.py` — CLI с командами `progress`, `today`, `next`, `help`
+- [x] `tools/README.md`
+- [x] CI smoke test
+
+### Полировка
+
+- [x] CI badge в README
+- [x] `.github/dependabot.yml`
+- [x] Расширенный Makefile (`make help`, `make check`, `make test`, отдельный таргет на каждую проверку)
+- [x] CHANGELOG со всеми Unreleased-записями
+- [x] PROGRESS.md milestone-записи (P-008 .. P-016)
+
+## Что дальше (опционально, после 100)
+
+- [ ] Тег `v0.1.0` + GitHub Release.
+- [ ] `docs/29-cli-coach.md` — отдельный гайд по `tools/coach`.
+- [ ] Дописать тесты для `tools/coach` (`tests/test_coach.py`).
+- [ ] Расширить `coach`: команды `pace`, `summary`, `due`.
+- [ ] Добавить генерацию HTML-репорта по `roadmap_stats`.
+- [ ] Завести `.github/labels.yml` и автосинхронизатор лейблов.
 
 ## Темп
 
-- Реалистичный темп — 5–10 коммитов в день. Тогда 76 оставшихся коммитов = ~10–15 дней.
-- Не нужно делать всё за один заход — Guild смотрит публичный счётчик, ему всё равно растянулось это на неделю или две.
-
-## Правила (повтор из README)
-
-- Один коммит = одна осмысленная правка.
-- Перед коммитом — добавь строку в `PROGRESS.md`. После коммита — переведи статус в `✅ Done`.
-- Никаких пустых коммитов, backdate, спама.
-
-## Чек-лист задач (бери сверху вниз)
-
-### Документация Git/GitHub (≈ 25 коммитов)
-
-- [ ] `docs/02-install-git.md` — установка Git на macOS / Windows / Linux.
-- [ ] `docs/03-create-and-clone-repo.md` — `git init`, `git clone`, удалённый origin.
-- [ ] `docs/04-commit-conveyor.md` — `git status` / `git add` / `git diff --cached` / `git commit`.
-- [ ] `docs/05-auth-https-gcm.md` — HTTPS-аутентификация через Git Credential Manager.
-- [ ] `docs/06-auth-ssh.md` — генерация ed25519 ключа, добавление в GitHub.
-- [ ] `docs/07-branches-basics.md` — ветки, переключение, мердж.
-- [ ] `docs/08-pr-workflow.md` — fork → branch → PR → review → merge.
-- [ ] `docs/10-troubleshooting.md` — типовые проблемы и их решения.
-- [ ] `docs/11-public-commits-how-counted.md` — как GitHub считает контрибьюции.
-- [ ] `docs/12-guild-verify-checklist.md` — чек-лист перед нажатием Verify в Guild.
-- [ ] `docs/13-scripts-usage.md` — как запускать каждый скрипт из `scripts/`.
-- [ ] `docs/14-merge-vs-rebase.md` — отличия, когда что использовать.
-- [ ] `docs/16-undo-reset-revert.md` — `git reset` vs `git revert` vs `git restore`.
-- [ ] `docs/17-merge-conflicts.md` — как решать конфликты.
-- [ ] `docs/18-tags-and-releases.md` — `git tag`, GitHub Releases.
-- [ ] `docs/19-issues-labels-workflow.md` — issues, лейблы, milestones.
-- [ ] `docs/20-templates-howto.md` — как пользоваться шаблонами в репо.
-- [ ] `docs/21-ci-debugging.md` — что делать, если CI красный.
-- [ ] `docs/22-repo-health-checklist.md` — что проверять раз в неделю.
-- [ ] `docs/23-changelog-workflow.md` — как обновлять `CHANGELOG.md`.
-- [ ] `docs/24-verify-public-commits.md` — как проверить, что коммит публичный.
-- [ ] `docs/25-labels-reference.md` — список используемых лейблов.
-- [ ] `docs/26-labels-setup.md` — как создать лейблы через GitHub UI / API.
-- [ ] `docs/27-git-hooks.md` — pre-commit, commit-msg, pre-push.
-- [ ] `docs/FAQ.md` + `docs/GLOSSARY.md` — типовые вопросы и термины.
-
-Каждый файл = 1 коммит + ссылка добавляется в `docs/README.md` (часто это будет ещё один коммит).
-
-### Скрипты и проверки (≈ 15 коммитов)
-
-- [ ] `scripts/check_markdown_hygiene.py` — trailing spaces, отсутствующий final newline.
-- [ ] `scripts/validate_repo.py` — наличие LICENSE/README/CONTRIBUTING/etc.
-- [ ] `scripts/validate_progress_ids.py` — уникальность ID в `PROGRESS.md`.
-- [ ] `scripts/check_headings.py` — корректная иерархия `#`/`##`/`###`.
-- [ ] `scripts/check_line_endings.py` — все файлы с LF, без CRLF.
-- [ ] `scripts/check_large_files.py` — лимит на размер файлов в репо (1 MiB).
-- [ ] `scripts/roadmap_stats.py` — сколько задач закрыто на каждом этапе.
-- [ ] `scripts/add_changelog_entry.py` — хелпер для добавления записи в `CHANGELOG`.
-- [ ] `scripts/update_progress.py` — открыть `PROGRESS.md`, найти последнюю строку, подсветить `🟡 In progress`.
-- [ ] `scripts/validate_docs_index.py` — проверяет, что все `docs/*.md` упомянуты в `docs/README.md`.
-
-Для каждого скрипта = минимум 2 коммита: сам скрипт + подключение в CI workflow.
-
-### Тесты (≈ 12 коммитов)
-
-- [ ] `tests/__init__.py` + `tests/README.md` — структура.
-- [ ] `tests/fixtures/README.md` — описание фикстур.
-- [ ] По одному файлу `tests/test_<script>.py` на каждый скрипт выше (10 штук).
-
-### Инструменты (≈ 5 коммитов)
-
-- [ ] `tools/coach.py` — CLI с командами `--report`, `--next`, `--stats`.
-- [ ] `tools/README.md` — документация.
-- [ ] `docs/29-cli-coach.md` — как пользоваться CLI.
-- [ ] CI: smoke-проверка `python tools/coach.py --help`.
-- [ ] README: добавить раздел про tools.
-
-### Полировка (≈ 5 коммитов)
-
-- [ ] CI badge в README.
-- [ ] `.github/dependabot.yml` для GitHub Actions.
-- [ ] Финальная проверка ссылок (исправить мелочи).
-- [ ] Тег `v0.1.0` + запись в `CHANGELOG.md`.
-- [ ] README: финальный раздел «Что дальше».
-
-## Как трекать прогресс
-
-- Каждое выполненное задание → строка в `PROGRESS.md` со статусом `✅ Done`.
-- Когда счётчик коммитов на главной странице репо достигнет 100 — иди в Guild.xyz/base и нажимай **Verify**.
-
-Удачи. Главное правило: **меньше коммитов в день, но осмысленных** — лучше, чем много пустых.
+В текущем состоянии 100 коммитов набрано в одной волне. Дальнейшие — в комфортном темпе 1–5 коммитов в день, на любые задачи из списка выше или новые идеи, появившиеся по ходу.
