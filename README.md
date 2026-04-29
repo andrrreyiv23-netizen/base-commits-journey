@@ -1,5 +1,7 @@
 # Base Commits Journey
 
+[![CI](https://github.com/andrrreyiv23-netizen/base-commits-journey/actions/workflows/ci.yml/badge.svg)](https://github.com/andrrreyiv23-netizen/base-commits-journey/actions/workflows/ci.yml)
+
 Личный путь к 100 публичным коммитам на default-ветке для верификации в [Base Guild](https://guild.xyz/base).
 
 Принцип простой: каждый коммит — это маленький, осмысленный шаг (документация, скрипт, чек-лист, шаблон, CI). Без накрутки, без пустых коммитов, без backdate.
