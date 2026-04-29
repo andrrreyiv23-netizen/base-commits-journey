@@ -41,8 +41,13 @@ def extract_links(md_path: pathlib.Path) -> list[str]:
     return LINK_RE.findall(text)
 
 
-def is_external(link: str) -> bool:
-    return link.startswith(EXTERNAL_PREFIXES)
+def is_external_or_anchor(link: str) -> bool:
+    """True для http/https/mailto/tel/# и для GitHub-маршрутов."""
+    if link.startswith(EXTERNAL_PREFIXES):
+        return True
+    if link.startswith(GITHUB_RELATIVE_ROUTES):
+        return True
+    return False
 
 
 def resolve(md_path: pathlib.Path, link: str) -> pathlib.Path:
@@ -50,24 +55,27 @@ def resolve(md_path: pathlib.Path, link: str) -> pathlib.Path:
     return (md_path.parent / target).resolve()
 
 
-def main() -> int:
-    root = pathlib.Path(__file__).resolve().parent.parent
-    broken: list[tuple[pathlib.Path, str]] = []
-
+def collect_broken(root: pathlib.Path) -> list[str]:
+    broken: list[str] = []
     for md in find_markdown_files(root):
         for link in extract_links(md):
-            if is_external(link) or not link.strip():
-                continue
-            if link.startswith(GITHUB_RELATIVE_ROUTES):
+            if is_external_or_anchor(link) or not link.strip():
                 continue
             target = resolve(md, link)
             if not target.exists():
-                broken.append((md.relative_to(root), link))
+                rel = md.relative_to(root) if md.is_relative_to(root) else md
+                broken.append(f"{rel}: {link}")
+    return broken
+
+
+def main() -> int:
+    root = pathlib.Path(__file__).resolve().parent.parent
+    broken = collect_broken(root)
 
     if broken:
         print("Broken local links:")
-        for md, link in broken:
-            print(f"  {md}: {link}")
+        for line in broken:
+            print(f"  {line}")
         return 1
 
     print("All local Markdown links OK.")
