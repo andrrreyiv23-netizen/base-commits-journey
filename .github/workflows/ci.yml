@@ -36,3 +36,6 @@ jobs:
 
             - name: Check line endings (LF only)
               run: python scripts/check_line_endings.py
+
+            - name: Check large files (<1 MiB)
+              run: python scripts/check_large_files.py
