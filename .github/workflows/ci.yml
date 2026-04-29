@@ -21,3 +21,6 @@ jobs:
 
             - name: Check links in Markdown
               run: python scripts/check_links.py
+
+            - name: Check Markdown hygiene
+              run: python scripts/check_markdown_hygiene.py
